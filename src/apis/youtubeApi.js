@@ -3,6 +3,7 @@ import { timeToSeconds } from "../utils/helpers";
 import y2mateApi from "./y2mateApi";
 import ytproxyApi from "./ytproxyApi";
 import ytsavetubeApi from "./ytsavetube";
+import { withQuery } from "ufo";
 
 class youtubeApi {
   constructor (youtube_token) {
@@ -31,10 +32,7 @@ class youtubeApi {
     const channelInfo = (await this.getChannelInfo(snippet.channelId))?.items?.[0];
     const duration = timeToSeconds(contentDetails.duration);
     const short_url = "https://youtu.be/" + id;
-    const ytsave = new ytsavetubeApi();
-    const y2mate = new y2mateApi();
-    const ytproxy = new ytproxyApi();
-    const video_url = await ytproxy.getVideo(url) || await ytsave.getVideo(id) || await y2mate.getVideo(id);
+    const video_url = withQuery("https://youtube-converter.ahmedrangel.com/download", { url, quality: 720 })
     if (!video_url) return null;
     return {
       status: 200,
