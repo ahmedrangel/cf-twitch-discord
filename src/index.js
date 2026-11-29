@@ -2001,13 +2001,14 @@ export default {
   async scheduled (event, env, ctx) {
     switch (event.cron) {
       case "*/3 * * * *":
-        await lolChampTagAdder(env);
+        // await lolChampTagAdder(env);
         break;
       case "0 */3 * * *":
-        // await vueTrackerUpdate(env);
+        await vueTrackerUpdate(env);
         break;
       case "0 * * * *":
         // await jimenailartAgendaNotificate(env);
+        break;
     }
   }
 };
