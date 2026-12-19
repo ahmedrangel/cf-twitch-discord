@@ -14,8 +14,8 @@ export const vueTrackerUpdate = async (env) => {
     query: { url: input_url },
     ...defaultRetry
   }).catch(() => null);
-  if (!data) {
-    await env.VueTracker.prepare("UPDATE sites SET updated_at = ? WHERE slug = ?").bind(today, slug).run();
+  if (!data || slug !== data?.slug) {
+    await env.VueTracker.prepare("DELETE FROM sites WHERE slug = ?").bind(slug).run();
   }
   return data;
 };
