@@ -10,11 +10,12 @@ export const vueTrackerUpdate = async (env) => {
     return;
   }
   console.info(`${input_url} is outdated, updating...`);
-  const data = await $fetch("https://vuetracker.pages.dev/api/lookup", {
+  const data = await $fetch.raw("https://vuetracker.pages.dev/api/lookup", {
     query: { url: input_url },
+    ignoreResponseError: true,
     ...defaultRetry
   }).catch(() => null);
-  if (!data || slug !== data?.slug) {
+  if (data?.status === 422 || (data?._data?.slug && slug !== data._data.slug)) {
     await env.VueTracker.prepare("DELETE FROM sites WHERE slug = ?").bind(slug).run();
   }
   return data;
