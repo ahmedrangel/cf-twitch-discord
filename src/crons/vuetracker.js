@@ -18,5 +18,5 @@ export const vueTrackerUpdate = async (env) => {
   if (data?.status === 422 || (data?._data?.slug && slug !== data._data.slug)) {
     await env.VueTracker.prepare("DELETE FROM sites WHERE slug = ?").bind(slug).run();
   }
-  return data;
+  return data?._data;
 };
